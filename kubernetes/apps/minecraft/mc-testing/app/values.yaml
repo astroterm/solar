@@ -15,9 +15,9 @@ minecraftServer:
       - fabric-api
       - ferrite-core
 
-  envFrom:
-  - secretRef:
-      name: mc-testing-secret
+envFrom:
+- secretRef:
+    name: mc-testing-secret
 
 serviceAnnotations:
   mc-router.itzg.me/externalServerName: "mc-testing.labsolar.io"
