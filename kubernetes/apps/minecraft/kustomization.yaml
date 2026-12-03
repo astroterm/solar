@@ -5,4 +5,5 @@ resources:
   - namespace.yaml
   - mc-router/ks.yaml
   - mc-testing/ks.yaml
-
+components:
+  - ../../components/flux-ks
