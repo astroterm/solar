@@ -5,13 +5,21 @@ metadata:
 spec:
   endpointSelector:
     matchLabels:
-      app.kubernetes.io/name: mc-testing-minecraft
-      app.kubernetes.io/instance: mc-testing-minecraft
+      app: mc-testing-minecraft
 
-  ingress:
-  - fromEntities:
-    - ingress
-    toPorts:
-    - ports:
-      - port: "25565"
-        protocol: TCP
+  egress:
+    - toEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+
+    - toEndpoints:
+        - matchLabels:
+            k8s-app: coredns
+            io.kubernetes.pod.namespace: kube-system
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
