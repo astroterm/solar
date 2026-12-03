@@ -1,0 +1,20 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: mc-router
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: mc-router
+      app.kubernetes.io/instance: mc-router
+
+  egress:
+    - toEntities:
+        - kube-apiserver
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: minecraft
+      toPorts:
+        - ports:
+            - port: "25565"
+              protocol: TCP
