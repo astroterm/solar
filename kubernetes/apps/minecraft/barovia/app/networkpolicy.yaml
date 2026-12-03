@@ -1,0 +1,17 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: barovia
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: barovia
+      app.kubernetes.io/instance: barovia
+
+  ingress:
+  - fromEntities:
+    - ingress
+    toPorts:
+    - ports:
+      - port: "25565"
+        protocol: TCP

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/itzg/minecraft-server-charts/master/charts/minecraft/values.schema.json
+minecraftServer:
+  eula: "TRUE"
+  version: "26.3"
+  type: "FABRIC"
+
+  difficulty: "normal"
+  gameMode: "survival"
+
+  motd: "Testing Kubernetes Minecraft Server."
+
+  modrinth:
+    projects:
+      - lithium
+      - fabric-api
+      - ferrite-core
+
+  envFrom:
+  - secretRef:
+      name: mc-testing-secret
+
+serviceAnnotations:
+  mc-router.itzg.me/externalServerName: "mc-testing.labsolar.io"
+
+persistence:
+  dataDir:
+    enabled: true
+    existingClaim: mc-testing
+
+initContainers: []
+
+sidecarContainers: []

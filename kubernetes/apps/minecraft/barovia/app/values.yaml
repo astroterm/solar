@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/itzg/minecraft-server-charts/master/charts/minecraft/values.schema.json
+minecraftServer:
+  eula: "TRUE"
+  version: "26.4"
+  type: "FABRIC"
+
+  difficulty: "normal"
+  gameMode: "survival"
+
+  motd: "A good jolly old time in evil fucked up Strahd land"
+
+  modrinth:
+    projects:
+      - lithium
+      - fabric-api
+      - ferrite-core
+
+  envFrom:
+  - secretRef:
+      name: barovia-secret
+
+serviceAnnotations:
+  mc-router.itzg.me/externalServerName: "barovia.labsolar.io"
+
+persistence:
+  dataDir:
+    enabled: true
+    existingClaim: barovia
+
+initContainers: []
+
+sidecarContainers: []
