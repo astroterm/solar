@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/stakater/Reloader/v2/deployments/kubernetes/chart/reloader/values.schema.json
+fullnameOverride: reloader
+reloader:
+  readOnlyRootFileSystem: true
+  reloadStrategy: annotations
+  podMonitor:
+    enabled: true
