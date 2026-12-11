@@ -6,4 +6,4 @@ metadata:
 spec:
   url: oci://ghcr.io/stakater/charts/reloader
   ref:
-    tag: 1.20.4
+    tag: 2.2.21
