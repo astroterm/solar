@@ -6,6 +6,7 @@ resources:
   - externalsecret.yaml
   - networkpolicy.yaml
   - volume.yaml
+  - snapshotpolicy.yaml
 configMapGenerator:
 - name: mc-testing-values
   files:
