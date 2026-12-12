@@ -105,7 +105,7 @@ bootstrap: gatewayCRDs
         -f kubernetes/infra/flux-system/flux-operator/app/values.yaml
     )
 
-    kubectl create namespace external-secrets
+    kubectl create namespace security
 
     (age -d
         -i ~/.ssh/id_ed25519
