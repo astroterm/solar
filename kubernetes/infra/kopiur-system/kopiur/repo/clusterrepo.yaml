@@ -21,3 +21,6 @@ spec:
       name: cfr2-secret
       namespace: kopiur-system
       key: KOPIA_PASSWORD
+
+  scheduleDefaults:
+    timezone: Australia/Sydney
