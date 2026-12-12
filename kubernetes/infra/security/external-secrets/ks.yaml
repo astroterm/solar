@@ -6,7 +6,7 @@ metadata:
 spec:
   targetNamespace: &namespace security
 
-  path: ./kubernetes/infra/external-secrets/external-secrets/app
+  path: ./kubernetes/infra/security/external-secrets/app
 
   healthChecks:
   - apiVersion: helm.toolkit.fluxcd.io/v2
@@ -22,7 +22,7 @@ metadata:
 spec:
   targetNamespace: security
 
-  path: ./kubernetes/infra/external-secrets/external-secrets/store
+  path: ./kubernetes/infra/security/external-secrets/store
 
   dependsOn:
   - name: external-secrets
