@@ -5,3 +5,4 @@ metadata:
   name: minecraft
   labels:
     kustomize.toolkit.fluxcd.io/prune: disabled
+    kopiur-backup: enabled
