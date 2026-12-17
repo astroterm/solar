@@ -11,9 +11,11 @@ drivers:
   rbd:
     enabled: true
     name: rook-system.rbd.csi.ceph.com
+    snapshotPolicy: volumeGroupSnapshot
   cephfs:
     enabled: true
     name: rook-system.cephfs.csi.ceph.com
+    snapshotPolicy: volumeGroupSnapshot
   nfs:
     enabled: false
     name: rook-system.nfs.csi.ceph.com
