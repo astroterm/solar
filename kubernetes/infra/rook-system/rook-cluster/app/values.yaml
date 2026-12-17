@@ -54,3 +54,6 @@ cephObjectStores:
     storageClass:
       enabled: true
       name: ceph-bucket
+
+cephBlockPoolsVolumeSnapshotClass:
+  enabled: true
