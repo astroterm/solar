@@ -8,5 +8,6 @@ resources:
   - openebs.yaml
   - rook-ceph.yaml
   - rook-cluster.yaml
+  - snapshot-controller.yaml
 components:
   - ../../../components/helm-oci
