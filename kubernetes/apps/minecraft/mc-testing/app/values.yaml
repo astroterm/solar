@@ -25,7 +25,7 @@ serviceAnnotations:
 persistence:
   dataDir:
     enabled: true
-    existingClaim: mc-testing-restore
+    existingClaim: mc-testing
 
 initContainers: []
 
