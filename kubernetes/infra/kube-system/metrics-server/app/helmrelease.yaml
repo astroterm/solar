@@ -5,10 +5,11 @@ metadata:
   name: metrics-server
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: metrics-server
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/home-operations/charts-mirror/metrics-server
+      ref: { tag: 3.14.0 }
   valuesFrom:
   - kind: ConfigMap
     name: metrics-values
