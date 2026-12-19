@@ -5,10 +5,11 @@ metadata:
   name: cloudnative-pg
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: cloudnative-pg
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/cloudnative-pg/charts/cloudnative-pg
+      ref: { tag: 0.30.0 }
   valuesFrom:
   - kind: ConfigMap
     name: cnpg-values
