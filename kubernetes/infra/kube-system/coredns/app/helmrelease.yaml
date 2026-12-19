@@ -5,10 +5,11 @@ metadata:
   name: coredns
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: coredns
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/coredns/charts/coredns
+      ref: { tag: 1.50.10 }
   valuesFrom:
   - kind: ConfigMap
     name: coredns-values
