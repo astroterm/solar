@@ -5,10 +5,11 @@ metadata:
   name: cert-manager
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: cert-manager
-    namespace: flux-system
+    spec:
+      url: oci://quay.io/jetstack/charts/cert-manager
+      ref: { tag: 1.22.0 }
   valuesFrom:
   - kind: ConfigMap
     name: cert-manager-values

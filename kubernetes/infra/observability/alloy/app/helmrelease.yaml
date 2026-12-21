@@ -5,10 +5,11 @@ metadata:
   name: alloy
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: alloy
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/grafana/helm-charts/alloy
+      ref: { tag: 1.17.0 }
   valuesFrom:
   - name: alloy-values
     kind: ConfigMap

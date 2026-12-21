@@ -5,10 +5,11 @@ metadata:
   name: external-secrets
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: external-secrets
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/external-secrets/charts/external-secrets
+      ref: { tag: 3.0.0 }
   valuesFrom:
     - kind: ConfigMap
       name: external-secrets-values

@@ -5,10 +5,11 @@ metadata:
   name: prometheus-stack
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: prometheus-stack
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack
+      ref: { tag: 96.9.1 }
   dependsOn:
   - name: rook-cluster
     namespace: rook-system

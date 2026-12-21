@@ -5,10 +5,11 @@ metadata:
   name: openebs
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: openebs
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/openebs/charts/openebs
+      ref: { tag: 4.6.2 }
   valuesFrom:
   - name: openebs-values
     kind: ConfigMap

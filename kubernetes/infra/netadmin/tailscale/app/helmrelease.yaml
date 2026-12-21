@@ -5,10 +5,12 @@ metadata:
   name: tailscale-operator
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: tailscale
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/home-operations/charts-mirror/tailscale-operator
+      ref: { tag: 1.106.6 }
+
   valuesFrom:
   - kind: ConfigMap
     name: tailscale-values

@@ -5,7 +5,8 @@ metadata:
   name: rook-ceph
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: rook-ceph
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/rook/rook-ceph
+      ref: { tag: 1.21.5 }

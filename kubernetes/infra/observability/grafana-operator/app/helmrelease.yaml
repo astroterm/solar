@@ -5,10 +5,11 @@ metadata:
   name: grafana-operator
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: grafana-operator
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/grafana/helm-charts/grafana-operator
+      ref: { tag: 5.26.0 }
   dependsOn:
   - name: rook-cluster
     namespace: rook-system

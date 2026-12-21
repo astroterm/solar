@@ -5,10 +5,11 @@ metadata:
   name: ceph-csi
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: ceph-csi
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/home-operations/charts-mirror/ceph-csi-drivers
+      ref: { tag: 1.1.2 }
   valuesFrom:
   - kind: ConfigMap
     name: ceph-csi-values

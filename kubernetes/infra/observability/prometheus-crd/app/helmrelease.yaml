@@ -5,7 +5,8 @@ metadata:
   name: prometheus-crd
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: prometheus-crd
-    namespace: flux-system
+    spec:
+      url: oci://ghcr.io/prometheus-community/charts/prometheus-operator-crds
+      ref: { tag: 34.0.0 }
