@@ -1,9 +1,0 @@
----
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: kopiur
-spec:
-  url: oci://ghcr.io/home-operations/charts/kopiur
-  ref:
-    tag: 0.10.18

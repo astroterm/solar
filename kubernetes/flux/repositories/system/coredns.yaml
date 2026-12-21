@@ -1,9 +1,0 @@
----
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: coredns
-spec:
-  url: oci://ghcr.io/coredns/charts/coredns
-  ref:
-    tag: 1.50.4
