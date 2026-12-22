@@ -6,7 +6,7 @@ resources:
 components:
   - ../../../../components/helm-release
 configMapGenerator:
-- name: metrics-values
+- name: metrics-server-values
   files:
     - values.yaml=values.yaml
 generatorOptions:
