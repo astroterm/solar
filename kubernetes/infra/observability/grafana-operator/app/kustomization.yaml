@@ -6,7 +6,7 @@ resources:
 components:
   - ../../../../components/helm-release
 configMapGenerator:
-- name: grafana-values
+- name: grafana-operator-values
   files:
     - values.yaml=values.yaml
 generatorOptions:

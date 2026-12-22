@@ -14,5 +14,5 @@ spec:
   - name: rook-cluster
     namespace: rook-system
   valuesFrom:
-  - name: prometheus-values
+  - name: prometheus-stack-values
     kind: ConfigMap
