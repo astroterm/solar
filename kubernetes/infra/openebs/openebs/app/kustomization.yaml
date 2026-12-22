@@ -8,6 +8,6 @@ components:
 configMapGenerator:
 - name: openebs-values
   files:
-    - values.yaml=values.yaml
+    - values.yaml
 generatorOptions:
   disableNameSuffixHash: true

@@ -8,6 +8,6 @@ components:
 configMapGenerator:
 - name: metrics-server-values
   files:
-    - values.yaml=values.yaml
+    - values.yaml
 generatorOptions:
   disableNameSuffixHash: true

@@ -9,6 +9,6 @@ components:
 configMapGenerator:
   - name: prometheus-stack-values
     files:
-      - values.yaml=values.yaml
+      - values.yaml
 generatorOptions:
   disableNameSuffixHash: true

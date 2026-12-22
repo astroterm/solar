@@ -8,7 +8,7 @@ components:
 configMapGenerator:
 - name: alloy-values
   files:
-    - values.yaml=values.yaml
+    - values.yaml
 - name: alloy-config
   files:
     - config.alloy

@@ -9,6 +9,6 @@ components:
 configMapGenerator:
 - name: rook-cluster-values
   files:
-    - values.yaml=values.yaml
+    - values.yaml
 generatorOptions:
   disableNameSuffixHash: true
