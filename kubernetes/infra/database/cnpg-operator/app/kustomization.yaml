@@ -8,7 +8,7 @@ resources:
 components:
   - ../../../../components/helm-release
 configMapGenerator:
-- name: cnpg-values
+- name: cnpg-operator-values
   files:
     - values.yaml=values.yaml
 generatorOptions:
