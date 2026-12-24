@@ -9,7 +9,7 @@ spec:
     kind: OCIRepository
     spec:
       url: oci://ghcr.io/itzg/minecraft-server-charts/minecraft
-      ref: { tag: 5.4.1 }
+      ref: { tag: 5.4.2 }
   valuesFrom:
   - kind: ConfigMap
     name: mc-router-values
