@@ -1,0 +1,15 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app barman-cloud
+spec:
+  targetNamespace: &namespace database
+
+  path: ./kubernetes/infra/database/barman-cloud/app
+
+  healthChecks:
+  - apiVersion: helm.toolkit.fluxcd.io/v2
+    kind: HelmRelease
+    name: *app
+    namespace: *namespace
