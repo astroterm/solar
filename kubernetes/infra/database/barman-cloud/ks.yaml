@@ -19,6 +19,6 @@ kind: Kustomization
 metadata:
   name: barman-object-store
 spec:
-  targetNamespace: *namespace
+  targetNamespace: database
 
   path: ./kubernetes/infra/database/barman-cloud/store
