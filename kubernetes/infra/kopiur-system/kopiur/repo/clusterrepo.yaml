@@ -9,6 +9,7 @@ spec:
   backend:
     s3:
       bucket: solar
+      prefix: kopia/
       region: auto
       endpoint: 639ec3447fd4d45dda11102b704a1598.r2.cloudflarestorage.com
       auth:
