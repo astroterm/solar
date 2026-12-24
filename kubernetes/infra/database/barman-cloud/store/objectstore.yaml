@@ -1,7 +1,17 @@
 apiVersion: barmancloud.cnpg.io/v1
 kind: ObjectStore
 metadata:
-  name: postgres-r2
+  name: cloudflare-r2
 spec:
   configuration:
     destinationPath: s3://solar/barman
+    endpointURL: https://639ec3447fd4d45dda11102b704a1598.r2.cloudflarestorage.com
+    s3Credentials:
+      accessKeyId:
+        key: AWS_ACCESS_KEY_ID
+        name: cfr2-secret
+      secretAccessKey:
+        key: AWS_SECRET_ACCESS_KEY
+        name: cfr2-secret
+    wal:
+      compression: zstd
