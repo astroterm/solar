@@ -13,6 +13,9 @@ spec:
     kind: HelmRelease
     name: *app
     namespace: *namespace
+
+  dependsOn:
+  - name: cnpg-operator
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -22,3 +25,6 @@ spec:
   targetNamespace: database
 
   path: ./kubernetes/infra/database/barman-cloud/store
+
+  dependsOn:
+  - name: barman-cloud

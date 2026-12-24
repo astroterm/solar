@@ -25,3 +25,4 @@ spec:
   
   dependsOn:
   - name: cnpg-operator
+  - name: barman-object-store
