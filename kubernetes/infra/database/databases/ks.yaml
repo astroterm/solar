@@ -1,0 +1,24 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: testing-db
+spec:
+  targetNamespace: database
+
+  path: ./kubernetes/infra/database/databases/testing
+
+  dependsOn:
+  - name: cnpg-operator
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: authentik-db
+spec:
+  targetNamespace: database
+
+  path: ./kubernetes/infra/database/databases/authentik
+
+  dependsOn:
+  - name: cnpg-operator

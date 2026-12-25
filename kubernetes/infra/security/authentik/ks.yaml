@@ -15,4 +15,4 @@ spec:
       namespace: *namespace
 
   dependsOn:
-  - name: cnpg-operator
+  - name: authentik-db
