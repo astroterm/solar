@@ -11,4 +11,4 @@ spec:
   login: true
   password:
     mode: secret
-    secret: authentik-secret
+    secret: authentik-db
