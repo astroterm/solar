@@ -16,7 +16,6 @@ ipam:
   mode: kubernetes
 gatewayAPI:
   enabled: true
-  installCRDs: true
   gatewayClass:
     create: 'true'
 ipv4:
