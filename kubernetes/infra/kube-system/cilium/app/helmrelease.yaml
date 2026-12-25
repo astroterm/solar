@@ -10,7 +10,7 @@ spec:
     kind: OCIRepository
     spec:
       url: oci://quay.io/cilium/charts/cilium
-      ref: { tag: 1.21.0 }
+      ref: { tag: 1.21.0-pre.5 }
   valuesFrom:
   - name: cilium-values
     kind: ConfigMap
