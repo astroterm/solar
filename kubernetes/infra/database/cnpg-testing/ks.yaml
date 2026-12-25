@@ -1,0 +1,9 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: cnpg-testing
+spec:
+  targetNamespace: database
+
+  path: ./kubernetes/infra/database/cnpg-testing/app
