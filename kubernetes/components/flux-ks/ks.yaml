@@ -12,7 +12,7 @@
   value: false
 - op: add
   path: /spec/timeout
-  value: 10m
+  value: 5m
 - op: add
   path: /spec/sourceRef
   value:
