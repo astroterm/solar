@@ -9,6 +9,7 @@ spec:
     value: 10.128.64.1
   gatewayClassName: cilium
   listeners:
+
   - name: astrolab
     hostname: "*.astrolab.systems"
     port: 443
@@ -19,3 +20,15 @@ spec:
     tls:
       certificateRefs:
         - name: astrolab-cert
+
+  - name: postgres
+    port: 5432
+    protocol: TCP
+    allowedRoutes:
+      kinds:
+        - kind: TCPRoute
+      namespaces:
+        from: Selector
+        selector:
+          matchLabels:
+            kubernetes.io/metadata.name: database
