@@ -13,6 +13,14 @@ global:
         name: authentik-secret
         key: secret-key
 
+  volumes:
+  - name: data
+    persistentVolumeClaim:
+      claimName: authentik
+  volumeMounts:
+  - name: data
+    mountPath: /data
+
 authentik:
   postgresql:
     host: postgres-rw.database.svc.cluster.local
