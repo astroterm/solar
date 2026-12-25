@@ -2,11 +2,11 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: &app keycloak-operator
+  name: &app authentik
 spec:
   targetNamespace: &namespace security
 
-  path: ./kubernetes/infra/security/keycloak/app
+  path: ./kubernetes/infra/security/authentik/app
 
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2

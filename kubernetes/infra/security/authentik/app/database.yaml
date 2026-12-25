@@ -1,0 +1,23 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: &app authentik
+spec:
+  name: *app
+  owner: *app
+  cluster:
+    name: postgres
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: authentik
+spec:
+  cluster:
+    name: postgres
+  name: authentik
+  comment: "Authentik"
+  login: true
+  password:
+    mode: secret
+    secret: authentik-secret

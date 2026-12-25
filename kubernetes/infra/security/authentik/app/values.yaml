@@ -1,0 +1,32 @@
+global:
+  env:
+  - name: AUTHENTIK_POSTGRESQL__SSLMODE
+    value: require
+  - name: AUTHENTIK_POSTGRESQL__PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: authentik-secret
+        key: password
+  - name: AUTHENTIK_SECRET_KEY
+    valueFrom:
+      secretKeyRef:
+        name: authentik-secret
+        key: secret-key
+
+authentik:
+  postgresql:
+    host: postgres-rw.database.svc.cluster.local
+
+server:
+  metrics:
+    prometheus:
+      serviceMonitor:
+        enabled: true
+  route:
+    main:
+      enabled: true
+      hostnames:
+        - auth.labsolar.io
+      parentRefs:
+      - name: cilium-external
+        namespace: networking
