@@ -17,8 +17,6 @@ ipam:
 gatewayAPI:
   enabled: true
   installCRDs: true
-  gatewayClass:
-    create: 'auto'
 ipv4:
   enabled: true
 l2announcements:
