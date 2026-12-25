@@ -5,3 +5,4 @@ kind: Kustomization
 resources:
   - pgcluster.yaml
   - externalsecret.yaml
+  - tcproute.yaml
