@@ -7,3 +7,6 @@
   value:
     crds: CreateReplace
     cleanupOnFail: true
+- op: add
+  path: /spec/timeout
+  value: 5m
