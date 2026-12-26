@@ -6,5 +6,6 @@ resources:
   - resources/ks.yaml
   - jellyfin/ks.yaml
   - qbittorrent/ks.yaml
+  - prowlarr/ks.yaml
 components:
   - ../../components/flux-ks
