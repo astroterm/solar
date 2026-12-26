@@ -30,7 +30,6 @@ metrics:
 securityContext:
   runAsUser: 1000
   runAsGroup: 1000
-  fsGroupChangePolicy: OnRootMismatch
   allowPrivilegeEscalation: false
   capabilities:
     drop:
@@ -38,6 +37,12 @@ securityContext:
   runAsNonRoot: true
   seccompProfile:
     type: RuntimeDefault
+
+podSecurityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
 
 deploymentStrategy:
   type: Recreate
