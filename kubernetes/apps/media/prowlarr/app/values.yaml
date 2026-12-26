@@ -18,6 +18,11 @@ controllers:
           PROWLARR__LOG__DBENABLED: "False"
           PROWLARR__APP__INSTANCENAME: Prowlarr
           PROWLARR__APP__THEME: dark
+          PROWLARR__AUTH__APIKEY:
+            valueFrom:
+              secretKeyRef:
+                name: media-secret
+                key: PROWLARR__AUTH__APIKEY
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true

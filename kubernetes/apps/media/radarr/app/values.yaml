@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+controllers:
+  radarr:
+    type: deployment
+    strategy: Recreate
+    annotations:
+      reloader.stakater.com/auto: "true"
+    containers:
+      app:
+        image:
+          repository: ghcr.io/home-operations/radarr
+          tag: 5.0.0.3190
+        env:
+          TZ: Australia/Sydney
+          RADARR__SERVER__PORT: &port 8080
+          RADARR__AUTH__METHOD: External
+          RADARR__AUTH__REQUIRED: Enabled
+          RADARR__LOG__DBENABLED: "False"
+          RADARR__APP__INSTANCENAME: SONAR
+          RADARR__APP__THEME: dark
+          RADARR__AUTH__APIKEY:
+            valueFrom:
+              secretKeyRef:
+                name: media-secret
+                key: RADARR__AUTH__APIKEY
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities: { drop: ["ALL"] }
+        resources:
+          requests:
+            cpu: 100m
+          limits:
+            memory: 4Gi
+        probes:
+          liveness:
+            enabled: true
+            spec:
+              periodSeconds: 30
+              timeoutSeconds: 5
+          readiness:
+            enabled: true
+defaultPodOptions:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    fsGroupChangePolicy: OnRootMismatch
+    seccompProfile:
+      type: RuntimeDefault
+
+service:
+  app:
+    forceRename: radarr
+    ports:
+      http:
+        port: *port
+
+route:
+  app:
+    hostnames:
+      - radarr.astrolab.systems
+    parentRefs:
+    - name: cilium-internal
+      namespace: networking
+
+persistence:
+  media:
+    enabled: true
+    type: persistentVolumeClaim
+    existingClaim: nfs-media
+    globalMounts:
+    - path: /media
+  config:
+    enabled: true
+    type: persistentVolumeClaim
+    storageClass: ceph-block
+    accessMode: ReadWriteOnce
+    size: 4Gi
+    globalMounts:
+      - path: /config
+  tmp:
+    type: emptyDir
