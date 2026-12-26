@@ -9,5 +9,6 @@ resources:
   - reloader/ks.yaml
   - snapshot-controller/ks.yaml
   - csi-driver-nfs/ks.yaml
+  - generic-device-plugin/ks.yaml
 components:
   - ../../components/flux-ks
