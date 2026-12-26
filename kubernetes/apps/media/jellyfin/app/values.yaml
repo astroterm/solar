@@ -1,0 +1,32 @@
+httpRoute:
+  enabled: true
+  hostnames:
+    - watch.labsolar.io
+  parentRefs:
+  - name: cilium-external
+    namespace: networking
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    memory: 4Gi
+    devic.es/igpu: 1
+
+persistence:
+  config:
+    enabled: true
+    storageClass: ceph-block
+
+  media:
+    enabled: true
+    type: nfs
+    nfsServer: 10.128.16.0
+    nfsPath: /Media
+    readOnly: true
+
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: true
