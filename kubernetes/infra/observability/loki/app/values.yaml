@@ -38,3 +38,11 @@ loki:
 
 gateway:
   enabled: false
+
+chunksCache:
+  allocatedMemory: 1024
+  allocatedCPU: 100m
+
+resultsCache:
+  allocatedMemory: 128
+  allocatedCPU: 100m
