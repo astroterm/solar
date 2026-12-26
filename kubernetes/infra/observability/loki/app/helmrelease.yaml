@@ -9,7 +9,7 @@ spec:
     kind: OCIRepository
     spec:
       url: oci://ghcr.io/grafana-community/helm-charts/loki
-      ref: { tag: 22.6.0 }
+      ref: { tag: 22.7.0 }
   dependsOn:
   - name: rook-cluster
     namespace: rook-system
