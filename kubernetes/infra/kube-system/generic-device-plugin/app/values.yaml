@@ -1,0 +1,5 @@
+devices:
+- name: igpu
+  groups:
+  - paths:
+    - path: /dev/dri/renderD128
