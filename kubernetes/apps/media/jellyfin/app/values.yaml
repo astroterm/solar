@@ -39,3 +39,6 @@ securityContext:
   runAsNonRoot: true
   seccompProfile:
     type: RuntimeDefault
+
+deploymentStrategy:
+  type: Recreate
