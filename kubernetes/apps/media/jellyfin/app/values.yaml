@@ -20,11 +20,7 @@ persistence:
     storageClass: ceph-block
 
   media:
-    enabled: true
-    type: nfs
-    nfsServer: 10.128.16.0
-    nfsPath: /Media
-    readOnly: true
+    enabled: false
 
 metrics:
   enabled: true
@@ -45,3 +41,14 @@ securityContext:
 
 deploymentStrategy:
   type: Recreate
+
+volumes:
+- name: nfs-media
+  persistentVolumeClaim:
+    claimName: nfs-media
+
+volumeMounts:
+  - name: nfs-media
+    mountPath: /media
+    subPath: library
+    readOnly: true

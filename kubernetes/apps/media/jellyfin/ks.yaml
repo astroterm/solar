@@ -14,3 +14,6 @@ spec:
       kind: HelmRelease
       name: *app
       namespace: *namespace
+
+  dependsOn:
+  - name: media-resources
