@@ -1,0 +1,7 @@
+controller:
+  enableSnapshotter: true
+
+volumeSnapshotClass:
+  create: true
+  name: nfs
+  deletionPolicy: Delete

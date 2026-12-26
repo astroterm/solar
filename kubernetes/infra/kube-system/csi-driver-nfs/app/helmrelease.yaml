@@ -1,0 +1,15 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: csi-driver-nfs
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/home-operations/charts-mirror/csi-driver-nfs
+      ref: { tag: 4.13.6 }
+  valuesFrom:
+    - kind: ConfigMap
+      name: csi-driver-nfs-values
