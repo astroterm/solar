@@ -54,6 +54,6 @@ volumes:
 
 volumeMounts:
   - name: nfs-media
-    mountPath: /media
+    mountPath: /library
     subPath: library
     readOnly: true
