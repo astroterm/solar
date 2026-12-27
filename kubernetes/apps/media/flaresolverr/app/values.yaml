@@ -12,6 +12,7 @@ controllers:
           tag: v3.5.2
         env:
           TZ: Australia/Sydney
+          HOME: /tmp
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
