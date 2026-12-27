@@ -45,3 +45,15 @@ service:
     ports:
       http:
         port: 8191
+
+persistence:
+  tmp:
+    type: emptyDir
+    globalMounts:
+      - path: /tmp
+  shm:
+    type: emptyDir
+    medium: Memory
+    sizeLimit: 256Mi
+    globalMounts:
+      - path: /dev/shm
