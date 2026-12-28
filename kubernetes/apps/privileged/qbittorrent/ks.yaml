@@ -5,9 +5,9 @@ metadata:
   name: &app qbittorrent
   namespace: flux-system
 spec:
-  targetNamespace: &namespace netadmin
+  targetNamespace: &namespace privileged
 
-  path: ./kubernetes/apps/netadmin/qbittorrent/app
+  path: ./kubernetes/apps/privileged/qbittorrent/app
 
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
