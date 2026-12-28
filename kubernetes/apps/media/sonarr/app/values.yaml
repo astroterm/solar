@@ -16,7 +16,7 @@ controllers:
           SONARR__AUTH__METHOD: External
           SONARR__AUTH__REQUIRED: Enabled
           SONARR__LOG__DBENABLED: "False"
-          SONARR__APP__INSTANCENAME: SONAR
+          SONARR__APP__INSTANCENAME: Sonarr
           SONARR__APP__THEME: dark
           SONARR__AUTH__APIKEY:
             valueFrom:
