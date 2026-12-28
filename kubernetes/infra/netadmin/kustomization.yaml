@@ -4,5 +4,6 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - tailscale/ks.yaml
+  - qbittorrent/ks.yaml
 components:
   - ../../components/flux-ks

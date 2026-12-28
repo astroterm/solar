@@ -14,6 +14,9 @@ controllers:
           TZ: Australia/Sydney
           QBT_WEBUI_PORT: &port 8080
         securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          runAsGroup: 1000
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
           capabilities: { drop: ["ALL"] }
@@ -30,11 +33,38 @@ controllers:
               timeoutSeconds: 5
           readiness:
             enabled: true
+      gluetun:
+        image:
+          repository: ghcr.io/qdm12/gluetun
+          tag: v3.41.4
+        env:
+          TZ: Australia/Sydney
+          VPN_SERVICE_PROVIDER: mullvad
+          VPN_TYPE: wireguard
+          VPN_INTERFACE: wg0
+          SERVER_CITIES: Auckland
+          FIREWALL_INPUT_PORTS: "8080"
+        envFrom:
+        - secretRef:
+            name: mullvad-secret
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: { add: ["NET_ADMIN"] }
+        resources:
+          requests:
+            cpu: 100m
+          limits:
+            memory: 1Gi
+        probes:
+          liveness:
+            enabled: true
+            spec:
+              periodSeconds: 30
+              timeoutSeconds: 5
+          readiness:
+            enabled: true
 defaultPodOptions:
   securityContext:
-    runAsNonRoot: true
-    runAsUser: 1000
-    runAsGroup: 1000
     fsGroup: 1000
     fsGroupChangePolicy: OnRootMismatch
     seccompProfile:
@@ -60,15 +90,19 @@ persistence:
     enabled: true
     type: persistentVolumeClaim
     existingClaim: nfs-media
-    globalMounts:
-    - path: /media
+    advancedMounts:
+      qbittorrent:
+        app:
+          - path: /media
   config:
     enabled: true
     type: persistentVolumeClaim
     storageClass: ceph-block
     accessMode: ReadWriteOnce
     size: 4Gi
-    globalMounts:
-      - path: /config
+    advancedMounts:
+      qbittorrent:
+        app:
+          - path: /config
   tmp:
     type: emptyDir
