@@ -9,7 +9,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/home-operations/sonarr
-          tag: 5.0.0.3190
+          tag: 5.0.0.3250
         env:
           TZ: Australia/Sydney
           SONARR__SERVER__PORT: &port 8080
