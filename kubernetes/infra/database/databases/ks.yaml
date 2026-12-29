@@ -9,7 +9,7 @@ spec:
   path: ./kubernetes/infra/database/databases/testing
 
   dependsOn:
-  - name: cnpg-operator
+  - name: cnpg-cluster
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -21,4 +21,4 @@ spec:
   path: ./kubernetes/infra/database/databases/authentik
 
   dependsOn:
-  - name: cnpg-operator
+  - name: cnpg-cluster
