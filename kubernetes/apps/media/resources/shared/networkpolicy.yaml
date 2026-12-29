@@ -1,0 +1,36 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: media-networkpolicy
+spec:
+  endpointSelector: {}
+
+  egressDeny:
+  - toCIDR:
+    - 192.168.1.0/24
+
+  egress:
+  - toEntities:
+      - world
+  - toEndpoints:
+    - matchLabels:
+        io.kubernetes.pod.namespace: media
+  - toEndpoints:
+    - matchLabels:
+        app.kubernetes.io/name: qbittorrent
+        io.kubernetes.pod.namespace: privileged
+    toPorts:
+    - ports:
+      - port: "8080"
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        app.kubernetes.io/name: coredns
+        io.kubernetes.pod.namespace: kube-system
+    toPorts:
+    - ports:
+      - port: "53"
+        protocol: UDP
+    - ports:
+      - port: "53"
+        protocol: TCP
