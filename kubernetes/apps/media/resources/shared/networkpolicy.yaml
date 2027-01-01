@@ -17,7 +17,7 @@ spec:
         io.kubernetes.pod.namespace: media
   - toEndpoints:
     - matchLabels:
-        app.kubernetes.io/name: authentik-outpost
+        app.kubernetes.io/name: authentik-outpost-ldap
         io.kubernetes.pod.namespace: security
     toPorts:
     - ports:
