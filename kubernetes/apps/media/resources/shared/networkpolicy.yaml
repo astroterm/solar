@@ -17,6 +17,14 @@ spec:
         io.kubernetes.pod.namespace: media
   - toEndpoints:
     - matchLabels:
+        app.kubernetes.io/name: authentik-outpost
+        io.kubernetes.pod.namespace: security
+    toPorts:
+    - ports:
+      - port: "3389"
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
         app.kubernetes.io/name: qbittorrent
         io.kubernetes.pod.namespace: privileged
     toPorts:
