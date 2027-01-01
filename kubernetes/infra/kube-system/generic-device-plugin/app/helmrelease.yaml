@@ -9,7 +9,7 @@ spec:
     kind: OCIRepository
     spec:
       url: oci://ghcr.io/squat/charts/generic-device-plugin
-      ref: { tag: 0.2.0 }
+      ref: { tag: 0.2.2 }
   valuesFrom:
   - kind: ConfigMap
     name: generic-device-plugin-values
