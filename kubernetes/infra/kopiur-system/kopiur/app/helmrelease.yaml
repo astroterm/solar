@@ -10,7 +10,7 @@ spec:
     kind: OCIRepository
     spec:
       url: oci://ghcr.io/home-operations/charts/kopiur
-      ref: { tag: 0.11.6 }
+      ref: { tag: 0.11.8 }
   valuesFrom:
   - name: kopiur-values
     kind: ConfigMap
